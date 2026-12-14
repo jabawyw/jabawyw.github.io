@@ -222,10 +222,15 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 .hire li { padding-block: 16px; border-top: 1px solid #dcb75c73; }
 .hire li b { display: block; font: 700 1.25rem/1.25 var(--display); color: var(--gold); margin-bottom: 4px; }
 .hire .say { font: 700 clamp(1.5rem, 3.2vw, 2.2rem)/1.2 var(--display); max-width: 26ch; text-wrap: balance; }
+.discord { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 26px; }
+.discord span { color: var(--mist); }
+.discord b { font: 600 clamp(1.5rem, 3vw, 2rem)/1.2 var(--mono); color: var(--gold); user-select: all; }
+.discord button { min-width: 168px; padding: 13px 24px; border: 0; background: var(--gold); color: var(--ink); font: 600 1.05rem/1.3 var(--text); cursor: pointer; }
+.discord button:hover { background: var(--ivory); }
 footer { border-top: 1px solid #ffffff24; padding-block: 30px 46px; color: var(--mist); font-size: 1rem; }
 footer p + p { margin-top: 8px; }
 
-@media (max-width: 560px) { .top nav a:nth-child(-n+3) { display: none; } }
+@media (max-width: 560px) { .top nav a:nth-child(-n+4) { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
@@ -234,7 +239,7 @@ footer p + p { margin-top: 8px; }
 <header class="wrap">
   <div class="top">
     <strong>jabawy portfolio</strong>
-    <nav aria-label="On this page"><a href="#game">The game</a><a href="#server">The server</a><a href="#scripts">The scripts</a><a href="#hire">Work</a></nav>
+    <nav aria-label="On this page"><a href="#game">The game</a><a href="#server">The server</a><a href="#scripts">The scripts</a><a href="#hire">Work</a><a href="#contact">Contact</a></nav>
   </div>
   <div class="frame"><img src="img/lobby_hall.jpg" width="1600" height="1009" alt="The lobby at dusk: a hall of black marble, gold and ivory columns, leading to a round golden gate under two chandeliers." fetchpriority="high"></div>
   <div class="opening">
@@ -425,7 +430,11 @@ footer p + p { margin-top: 8px; }
       <li><b>Maps and models</b>Low-poly zones, buildings and props made in Blender and placed in Studio.</li>
       <li><b>Interfaces</b>Menus in one clear style, in English, Arabic or both.</li>
     </ul>
-    <p class="say">Reply where you got this link, and say what your game needs.</p>
+    <div id="contact">
+      <p class="say">Message me on Discord and say what your game needs.</p>
+      <div class="discord"><span>Discord</span><b id="handle">j.3w</b><button type="button" id="copy" aria-live="polite">Copy username</button></div>
+      <p style="margin-top:16px;color:var(--mist)">In Discord, open Friends, choose Add Friend and paste the name. My display name is jabawy.</p>
+    </div>
   </div>
 </section>
 
@@ -529,6 +538,16 @@ footer p + p { margin-top: 8px; }
     $("pic").alt = b.dataset.alt;
     $("say").textContent = b.dataset.say;
   }));
+
+  let copied = 0;
+  $("copy").onclick = async () => {
+    let done = true;
+    try { await navigator.clipboard.writeText($("handle").textContent); }
+    catch { done = false; getSelection().selectAllChildren($("handle")); }
+    $("copy").textContent = done ? "Copied" : "Selected, now copy";
+    clearTimeout(copied);
+    copied = setTimeout(() => ($("copy").textContent = "Copy username"), 2500);
+  };
 }
 </script>
 </body>
