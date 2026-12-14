@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>jabawy portfolio</title>
+<meta name="description" content="Roblox games, built from the map to the last test: pictures, real server code and the checks behind it.">
+<link rel="canonical" href="https://jabawyw.github.io/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230c100e'/><path d='M16 4c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z' fill='%23dcb75c'/></svg>">
+<meta name="theme-color" content="#0c100e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="jabawy portfolio">
+<meta property="og:description" content="Roblox games, built from the map to the last test: pictures, real server code and the checks behind it.">
+<meta property="og:url" content="https://jabawyw.github.io/">
+<meta property="og:image" content="https://jabawyw.github.io/img/lobby_hall.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="1009">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Jost:wght@400;500;600&family=League+Spartan:wght@600;700&display=swap">
+<style>
+:root {
+  color-scheme: dark;
+  --marble: #0c100e;
+  --slab: #141a17;
+  --ivory: #f5eddb;
+  --cream: #fffaf0;
+  --ink: #1b1c16;
+  --ink-soft: #574f3a;
+  --gold: #dcb75c;
+  --gold-ink: #74560f;
+  --emerald: #0b3527;
+  --emerald-up: #11483a;
+  --flare: #b63f10;
+  --mist: #bfc6bd;
+  --display: "League Spartan", "Futura", "Century Gothic", sans-serif;
+  --text: "Jost", "Futura", "Century Gothic", sans-serif;
+  --mono: "JetBrains Mono", "Consolas", monospace;
+  --pad: clamp(20px, 5vw, 64px);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--marble); color: var(--ivory); font: 400 18px/1.55 var(--text); overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.04; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: clamp(2.1rem, 5.2vw, 3.7rem); }
+h3 { font-size: clamp(1.35rem, 2.4vw, 1.7rem); line-height: 1.15; }
+p { margin: 0; max-width: 62ch; }
+a { color: inherit; text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.wrap { width: min(1180px, 100%); margin-inline: auto; padding-inline: var(--pad); }
+.lede { font-size: clamp(1.1rem, 1.8vw, 1.3rem); line-height: 1.5; margin-top: 18px; }
+section { padding-block: clamp(72px, 10vw, 128px); }
+
+/* a stepped crown on the bright sections, as on the lobby's gate */
+.step { --s: clamp(10px, 1.6vw, 18px); position: relative; margin-top: calc(-2 * var(--s)); padding-top: calc(clamp(72px, 10vw, 128px) + 2 * var(--s));
+  clip-path: polygon(0 calc(2 * var(--s)), calc(50% - 9 * var(--s)) calc(2 * var(--s)), calc(50% - 9 * var(--s)) var(--s), calc(50% - 5 * var(--s)) var(--s), calc(50% - 5 * var(--s)) 0, calc(50% + 5 * var(--s)) 0, calc(50% + 5 * var(--s)) var(--s), calc(50% + 9 * var(--s)) var(--s), calc(50% + 9 * var(--s)) calc(2 * var(--s)), 100% calc(2 * var(--s)), 100% 100%, 0 100%); }
+.paper { background: var(--ivory); color: var(--ink); }
+.paper :focus-visible { outline-color: var(--gold-ink); }
+.green { background: var(--emerald); }
+
+/* opening */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: 18px; }
+.top strong { font: 700 1.15rem/1 var(--display); }
+.top nav { display: flex; gap: clamp(14px, 2.4vw, 30px); }
+.top nav a { text-decoration: none; padding-block: 10px; }
+.top nav a:hover { color: var(--gold); }
+.frame { --c: clamp(9px, 1.4vw, 16px); background: var(--gold); padding: 2px; }
+.frame, .frame > img {
+  clip-path: polygon(0 calc(2 * var(--c)), var(--c) calc(2 * var(--c)), var(--c) var(--c), calc(2 * var(--c)) var(--c), calc(2 * var(--c)) 0, calc(100% - 2 * var(--c)) 0, calc(100% - 2 * var(--c)) var(--c), calc(100% - var(--c)) var(--c), calc(100% - var(--c)) calc(2 * var(--c)), 100% calc(2 * var(--c)), 100% calc(100% - 2 * var(--c)), calc(100% - var(--c)) calc(100% - 2 * var(--c)), calc(100% - var(--c)) calc(100% - var(--c)), calc(100% - 2 * var(--c)) calc(100% - var(--c)), calc(100% - 2 * var(--c)) 100%, calc(2 * var(--c)) 100%, calc(2 * var(--c)) calc(100% - var(--c)), var(--c) calc(100% - var(--c)), var(--c) calc(100% - 2 * var(--c)), 0 calc(100% - 2 * var(--c))); }
+.frame > img { width: 100%; height: clamp(250px, min(46vh, 84vw), 560px); object-fit: cover; object-position: 50% 52%; }
+.opening { text-align: center; padding-block: clamp(26px, 4vh, 44px) clamp(48px, 7vw, 88px); }
+.opening h1 { font-size: clamp(2.3rem, 5.4vw, 4.2rem); color: var(--gold); max-width: 24ch; margin-inline: auto; }
+.opening p { margin: 18px auto 0; max-width: 56ch; font-size: clamp(1.08rem, 1.6vw, 1.25rem); }
+.opening a { display: inline-block; margin-top: 24px; padding: 13px 26px; background: var(--gold); color: var(--ink); font-weight: 600; text-decoration: none; }
+.opening a:hover { background: var(--ivory); }
+
+/* the game */
+.sky img { width: 100%; height: clamp(260px, 62vw, 760px); object-fit: cover; object-position: 50% 62%; }
+.game { display: grid; gap: 36px clamp(36px, 6vw, 88px); padding-top: clamp(36px, 5vw, 64px); }
+@media (min-width: 900px) { .game { grid-template-columns: 1.15fr 1fr; } }
+.facts { margin: 0; align-self: end; }
+.facts div { display: flex; justify-content: space-between; gap: 20px; padding-block: 10px; border-top: 1px solid #ffffff24; }
+.facts dt { color: var(--mist); }
+.facts dd { margin: 0; font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* pictures in a row */
+.walk { padding-top: 0; }
+.reel { display: flex; gap: clamp(12px, 2vw, 24px); overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: max(var(--pad), calc((100% - 1180px) / 2 + var(--pad))); scroll-padding-inline: max(var(--pad), calc((100% - 1180px) / 2 + var(--pad))); scrollbar-color: var(--gold) transparent; padding-bottom: 14px; }
+.reel figure { flex: 0 0 min(86vw, 900px); margin: 0; scroll-snap-align: start; }
+.reel img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.reel figcaption { margin-top: 12px; color: var(--mist); max-width: 60ch; }
+.reelbar { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 24px; }
+.reelbar div { display: flex; gap: 8px; flex: none; }
+.round { width: 48px; height: 48px; border: 1.5px solid var(--gold); background: none; color: var(--gold); cursor: pointer; display: grid; place-items: center; }
+.round:hover { background: var(--gold); color: var(--ink); }
+.round svg { width: 20px; height: 20px; }
+
+/* the column */
+.tower { display: grid; gap: 28px clamp(36px, 6vw, 84px); margin-top: clamp(32px, 4vw, 56px); align-items: start; }
+.asks { display: none; list-style: none; margin: 0; padding: 0; border-bottom: 1px solid #1b1c1630; }
+.asks button { width: 100%; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-top: 1px solid #1b1c1630; padding: 8px 14px; cursor: pointer; }
+.asks button:hover { background: #1b1c160d; }
+.asks button[aria-pressed="true"] { background: var(--ink); color: var(--ivory); }
+.pick { display: block; }
+.pick span { display: block; margin-bottom: 6px; }
+.pick select { width: 100%; font: inherit; color: var(--ink); background: var(--cream); border: 1.5px solid var(--ink); border-radius: 0; padding: 11px 12px; }
+.verdict { margin-top: 20px; min-height: 9.6em; }
+.verdict code { display: inline-block; font: 600 1rem/1.4 var(--mono); background: var(--flare); color: #fff; padding: 6px 12px; overflow-wrap: anywhere; }
+.verdict.ok code { background: var(--emerald); }
+.verdict p + p { margin-top: 10px; }
+.vessel { position: relative; width: min(440px, 100%); margin-inline: auto; border: 3px solid var(--ink); border-radius: 220px 220px 10px 10px / 104px 104px 10px 10px; background: var(--cream); }
+.dome { height: 96px; display: grid; place-items: center; align-content: center; text-align: center; font: 700 1.2rem/1.1 var(--display); padding-top: 34px; border-radius: 214px 214px 0 0 / 100px 100px 0 0; transition: background .2s, color .2s; }
+.dome.on { background: var(--emerald); color: var(--ivory); }
+.trays { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column-reverse; }
+.trays li { position: relative; display: flex; align-items: center; min-height: 40px; padding: 4px 14px 4px 52px; border-top: 2px solid var(--ink); line-height: 1.2; transition: background .15s; }
+.trays li::before { content: ""; position: absolute; left: 19px; top: 0; bottom: 0; width: 10px; border-inline: 1.5px solid #1b1c1655; }
+.trays li.on { background: #efd68c; }
+.trays li.on::before { background: var(--gold); border-color: var(--gold-ink); }
+.trays li.no { background: var(--flare); color: #fff; font-weight: 600; }
+.trays li.no::before { background: none; border-color: transparent; }
+.trays li.yes { background: var(--emerald); color: var(--ivory); font-weight: 600; }
+.trays li.yes::before { background: none; border-color: transparent; }
+.trays .out { display: none; }
+.foot { border-top: 2px solid var(--ink); padding: 9px 14px 11px 52px; position: relative; font-weight: 600; }
+.drop { position: absolute; z-index: 2; left: 12px; top: -12px; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); border: 4px solid var(--gold); }
+@media (min-width: 960px) {
+  .tower { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+  .asks { display: block; }
+  .pick { display: none; }
+  .vessel { margin-inline: 0 auto; }
+  .trays li.no .out, .trays li.yes .out { display: flex; align-items: center; position: absolute; left: calc(100% + 3px); top: 50%; transform: translateY(-50%); height: 26px; padding-left: 46px; background: linear-gradient(var(--flare), var(--flare)) 0 50% / 36px 14px no-repeat; color: var(--flare); font: 600 1rem/1 var(--mono); white-space: nowrap; }
+  .trays li.yes .out { background-image: linear-gradient(var(--emerald), var(--emerald)); color: var(--emerald); }
+}
+
+/* systems */
+.room img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: 60% 40%; }
+.systems { display: grid; gap: 36px clamp(32px, 5vw, 72px); margin-top: clamp(36px, 5vw, 60px); }
+@media (min-width: 720px) { .systems { grid-template-columns: 1fr 1fr; } }
+.systems h3 { color: var(--gold); margin-bottom: 8px; }
+
+/* code */
+.pieces { background: var(--slab); }
+.piece { display: grid; gap: 22px clamp(28px, 4vw, 56px); margin-top: clamp(44px, 6vw, 80px); align-items: start; }
+.piece > * { min-width: 0; }
+@media (min-width: 980px) { .piece { grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); } }
+.piece p { margin-top: 12px; }
+.code { margin: 0; background: #060907; border: 1px solid #dcb75c59; }
+.code figcaption { font: 400 .9rem/1.4 var(--mono); color: var(--gold); padding: 10px 16px; border-bottom: 1px solid #dcb75c40; overflow-wrap: anywhere; }
+.code pre { margin: 0; padding: 14px 0; overflow-x: auto; font: 400 .875rem/1.62 var(--mono); tab-size: 2; scrollbar-color: #dcb75c80 transparent; }
+.code code { display: block; width: max-content; min-width: 100%; }
+.ln { display: block; white-space: pre; padding-right: 20px; }
+.ln::before { content: attr(data-n); display: inline-block; width: 3.4em; margin-right: 1.2em; text-align: right; color: #7d867d; user-select: none; }
+.ln i { font-style: normal; }
+.ln .c { color: #9aa698; } .ln .s { color: #8fd6ac; } .ln .n { color: #f0a978; } .ln .k { color: var(--gold); } .ln .f { color: #a9cbe8; }
+
+/* tests */
+.run { margin-top: clamp(64px, 8vw, 104px); }
+.run ul { list-style: none; margin: 28px 0 0; padding: 0; columns: 5 170px; column-gap: 34px; }
+.run li { display: flex; justify-content: space-between; break-inside: avoid; padding-block: 5px; border-bottom: 1px solid #ffffff1c; }
+.run b { font-weight: 500; color: #8fd6ac; font-variant-numeric: tabular-nums; }
+.run p { margin-top: 14px; }
+
+/* scripts */
+.shots { display: flex; gap: 20px; overflow-x: auto; margin: clamp(28px, 4vw, 48px) 0; padding-bottom: 10px; scrollbar-color: var(--gold) transparent; }
+.shots figure { flex: 0 0 258px; margin: 0; }
+@media (min-width: 900px) { .shots { justify-content: space-between; } }
+.shots img { width: 258px; border: 1px solid #dcb75c73; }
+.shots figcaption { margin-top: 10px; line-height: 1.35; }
+.split { display: grid; gap: 40px clamp(32px, 5vw, 64px); }
+.folder { border-top: 1px solid #dcb75c59; }
+.folder:last-child { border-bottom: 1px solid #dcb75c59; }
+.folder summary { list-style: none; cursor: pointer; display: grid; gap: 2px 20px; grid-template-columns: 1fr auto; padding: 14px 6px 16px; }
+.folder summary::-webkit-details-marker { display: none; }
+.folder summary:hover { background: var(--emerald-up); }
+.folder summary > b { font: 700 1.35rem/1.2 var(--display); color: var(--gold); }
+.folder summary > b::after { content: "+"; margin-left: 10px; font-weight: 600; }
+.folder[open] summary > b::after { content: "\2212"; }
+.says { grid-column: 1 / -1; }
+.count { font-variant-numeric: tabular-nums; align-self: center; }
+.bar { grid-column: 1 / -1; margin-top: 8px; }
+.bar > span { display: flex; gap: 2px; height: 12px; }
+.bar i { background: var(--gold); min-width: 1px; }
+.folder ul { list-style: none; margin: 0; padding: 2px 6px 22px; }
+.folder li { display: grid; grid-template-columns: 1fr auto; gap: 0 20px; padding-block: 8px; border-top: 1px solid #ffffff1f; }
+.folder li b { font: 600 .95rem/1.6 var(--mono); overflow-wrap: anywhere; }
+.folder li em { font-style: normal; font-variant-numeric: tabular-nums; grid-column: 2; grid-row: 1; }
+.folder li span { grid-column: 1 / -1; grid-row: 2; }
+.folder .names { columns: 3 220px; column-gap: 32px; }
+.folder .names li { break-inside: avoid; }
+@media (min-width: 820px) {
+  .folder li { grid-template-columns: 190px 1fr 70px; }
+  .folder li span { grid-column: 2; grid-row: 1; }
+  .folder li em { grid-column: 3; text-align: right; }
+  .folder .names li { grid-template-columns: 1fr auto; }
+  .folder .names li em { grid-column: 2; }
+  .folder .names li span { display: none; }
+  .folder summary { grid-template-columns: 190px 1fr auto; }
+  .says { grid-column: 2; grid-row: 1; align-self: center; }
+  .count { grid-column: 3; }
+}
+
+/* laptop */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 18px; }
+.tabs button { font: 500 1rem/1 var(--text); color: var(--ivory); background: none; border: 1.5px solid #dcb75c8c; padding: 13px 18px; cursor: pointer; }
+.tabs button:hover { border-color: var(--gold); color: var(--gold); }
+.tabs button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.screen { margin: 0; }
+.screen img { width: 100%; }
+.screen figcaption { margin-top: 12px; color: var(--mist); min-height: 3.1em; max-width: 62ch; }
+
+/* second project */
+.pocket { display: grid; gap: 32px clamp(32px, 5vw, 72px); align-items: center; }
+.pocket > div > p { margin-top: 16px; }
+@media (min-width: 900px) { .pocket { grid-template-columns: 1fr 1.35fr; } }
+.pocket .pics { display: grid; gap: 12px; }
+
+/* the end */
+.hire ul { list-style: none; padding: 0; margin: 34px 0; display: grid; gap: 0 clamp(32px, 5vw, 72px); }
+@media (min-width: 760px) { .hire ul { grid-template-columns: 1fr 1fr; } }
+.hire li { padding-block: 16px; border-top: 1px solid #dcb75c73; }
+.hire li b { display: block; font: 700 1.25rem/1.25 var(--display); color: var(--gold); margin-bottom: 4px; }
+.hire .say { font: 700 clamp(1.5rem, 3.2vw, 2.2rem)/1.2 var(--display); max-width: 26ch; text-wrap: balance; }
+footer { border-top: 1px solid #ffffff24; padding-block: 30px 46px; color: var(--mist); font-size: 1rem; }
+footer p + p { margin-top: 8px; }
+
+@media (max-width: 560px) { .top nav a:nth-child(-n+3) { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="top">
+    <strong>jabawy portfolio</strong>
+    <nav aria-label="On this page"><a href="#game">The game</a><a href="#server">The server</a><a href="#scripts">The scripts</a><a href="#hire">Work</a></nav>
+  </div>
+  <div class="frame"><img src="img/lobby_hall.jpg" width="1600" height="1009" alt="The lobby at dusk: a hall of black marble, gold and ivory columns, leading to a round golden gate under two chandeliers." fetchpriority="high"></div>
+  <div class="opening">
+    <h1>Roblox games, built from the map to the last test</h1>
+    <p>This hall is the lobby of Oil Refinery: The Simulation, my co-op game where up to four friends run an oil company. Below are its site, its server code and the tests behind it.</p>
+    <a href="#server">Try to cheat the server</a>
+  </div>
+</header>
+
+<main>
+
+<section id="game" style="padding-top:0">
+  <div class="sky"><img src="img/aerial.jpg" width="1600" height="869" loading="lazy" alt="The whole refinery from the air: distillation towers, pipe racks, round storage tanks, office buildings, roads and the sea behind."></div>
+  <div class="wrap game">
+    <div>
+      <h2>Oil Refinery: The Simulation</h2>
+      <p class="lede">Players buy crude oil, run the units that split and clean it, and sell petrol, diesel and jet fuel on a market that every server shares.</p>
+      <p style="margin-top:14px">Contracts run against the clock. A leak has to be reached on foot and fixed before it turns into a fire. Each player has a role in the company, from trainee to owner, and the role decides what they may touch.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Players in a company</dt><dd>1 to 4</dd></div>
+      <div><dt>Process units</dt><dd>7</dd></div>
+      <div><dt>Storage tanks simulated</dt><dd>20</dd></div>
+      <div><dt>Site</dt><dd>1,600 × 1,280 studs</dd></div>
+      <div><dt>Interface</dt><dd>English and Arabic</dd></div>
+      <div><dt>State</dt><dd>Playable, not released yet</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="walk" aria-label="Pictures from the game">
+  <div class="wrap reelbar">
+    <h2>A walk around the site</h2>
+    <div>
+      <button class="round" data-go="-1" aria-label="Previous picture"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
+      <button class="round" data-go="1" aria-label="Next picture"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <div class="reel" tabindex="0" aria-label="Seven pictures, scroll sideways">
+    <figure><img src="img/avenue.jpg" width="1600" height="869" loading="lazy" alt="A tanker truck drives down the avenue between the head office and the vacuum tower."><figcaption>The avenue. Tanker trucks follow one shared clock, so every player sees the same truck in the same place.</figcaption></figure>
+    <figure><img src="img/gate.jpg" width="1600" height="869" loading="lazy" alt="The main gate in black and gold with palm trees on both sides."><figcaption>The main gate.</figcaption></figure>
+    <figure><img src="img/towers.jpg" width="1600" height="869" loading="lazy" alt="Tall steel towers with stairs and platforms beside the road."><figcaption>The catalytic cracker, seen from the road.</figcaption></figure>
+    <figure><img src="img/harbour.jpg" width="1600" height="869" loading="lazy" alt="A tanker ship at the jetty with a striped lighthouse in front."><figcaption>The harbour. The tanker sails after its last contract and comes back a little later.</figcaption></figure>
+    <figure><img src="img/office.jpg" width="1600" height="869" loading="lazy" alt="First-person view in an office with a wooden desk, the player's arms resting in front."><figcaption>The company office in first person. The arms reach for what the player touches.</figcaption></figure>
+    <figure><img src="img/loading.jpg" width="1600" height="869" loading="lazy" alt="A road beside the truck loading rack and the rail line."><figcaption>The loading rack, where a contract can be loaded by hand for a bonus.</figcaption></figure>
+    <figure><img src="img/lobby_menu.jpg" width="1600" height="1009" loading="lazy" alt="The lobby by day with a menu card: Play, Party, Top companies, Walk around."><figcaption>The lobby by day, with the menu a player sees first.</figcaption></figure>
+  </div>
+</section>
+
+<section id="server" class="paper step">
+  <div class="wrap">
+    <h2>Every request climbs thirteen checks</h2>
+    <p class="lede">A cheater can send the server anything. So each request rises through this column, tray by tray, and the first check it fails draws it off. Code that moves money or oil sits above the last tray.</p>
+    <div class="tower">
+      <div>
+        <ul class="asks" id="asks" aria-label="Choose a request"></ul>
+        <label class="pick"><span>Choose a request</span><select id="pick"></select></label>
+        <div class="verdict" id="verdict" aria-live="polite"></div>
+      </div>
+      <div class="vessel" id="vessel">
+        <div class="dome" id="dome">The game's code runs</div>
+        <ol class="trays" id="trays" aria-label="The checks in order, the first one at the bottom">
+          <li>Flood limit for the player<span class="out"></span></li>
+          <li>The remote exists<span class="out"></span></li>
+          <li>Flood limit for this remote<span class="out"></span></li>
+          <li>Right number of values<span class="out"></span></li>
+          <li>Right type and range<span class="out"></span></li>
+          <li>The server knows the player<span class="out"></span></li>
+          <li>This server may write<span class="out"></span></li>
+          <li>The player's own company<span class="out"></span></li>
+          <li>The role allows it<span class="out"></span></li>
+          <li>Close enough<span class="out"></span></li>
+          <li>Held long enough<span class="out"></span></li>
+          <li>Not answered before<span class="out"></span></li>
+          <li>Not too soon after the last<span class="out"></span></li>
+        </ol>
+        <div class="foot">Request comes in<span class="drop" id="drop"></span></div>
+      </div>
+    </div>
+    <p style="margin-top:34px;color:var(--ink-soft)">The answers are real: the game's router gave them in Roblox Studio to these eleven test requests. Its rules live in one file of 280 lines, and 18 tests do nothing but attack it.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What keeps the plant running</h2>
+    <p class="lede">The control room wall shows live values of the player's own company. These systems feed it.</p>
+  </div>
+  <div class="room" style="margin-top:clamp(32px,4vw,52px)"><img src="img/control.jpg" width="1600" height="869" loading="lazy" alt="The control room: rows of desks facing a wall of twelve screens that show unit states, tanks, market prices and contracts."></div>
+  <div class="wrap systems">
+    <div><h3>A plant that balances</h3><p>Seven units and twenty tanks are worked out once a second. Every barrel that came in is in a tank, sold or counted as loss, and tests check that the sum holds.</p></div>
+    <div><h3>One market for all servers</h3><p>Prices follow the clock, so two servers show the same price in the same minute even when the link between them is down. Trading pushes prices too.</p></div>
+    <div><h3>One owner for each company</h3><p>A company can be open on one server only. A lock inside the save and a second guard in fast memory protect it. A server that loses its claim can still show the plant but can write nothing.</p></div>
+    <div><h3>Parties and the way back</h3><p>Up to four friends gather in the lobby, across lobby servers if needed, and travel together. A guest who loses the connection can return without a new invite.</p></div>
+    <div><h3>A light load for phones</h3><p>Roblox loads only what is near. Far units are shown by one light mesh each, so the skyline stays complete while the detail is away.</p></div>
+    <div><h3>One sky</h3><p>Day and night come from the real clock. A game day takes forty minutes, and at dusk the lamps come on at the same moment for everyone.</p></div>
+  </div>
+</section>
+
+<section class="pieces">
+  <div class="wrap">
+    <h2>Three pieces of the code</h2>
+    <p class="lede">Copied from the project as they are, with their line numbers.</p>
+
+    <div class="piece">
+      <div><h3>Money cannot be paid twice</h3><p>All company money moves through one ledger, in whole cents. Each entry has an id. When the same id arrives again after a lag spike or a retry, the balance stays as it was.</p></div>
+      <figure class="code"><figcaption>server/Core/Ledger.luau</figcaption><pre tabindex="0" aria-label="Code from Ledger.luau"><code><span class="ln" data-n="98"><i class="k">function</i> Ledger.<i class="f">apply</i>(state, entry)</span><span class="ln" data-n="99">  <i class="k">local</i> bad = <i class="f">validate</i>(entry)</span><span class="ln" data-n="100">  <i class="k">if</i> bad <i class="k">then</i></span><span class="ln" data-n="101">    <i class="k">return</i> <i class="k">false</i>, bad</span><span class="ln" data-n="102">  <i class="k">end</i></span><span class="ln" data-n="103">  <i class="k">if</i> state.ids[entry.id] <i class="k">then</i></span><span class="ln" data-n="104">    <i class="k">return</i> <i class="k">true</i>, <i class="s">"duplicate"</i></span><span class="ln" data-n="105">  <i class="k">end</i></span><span class="ln" data-n="106">  <i class="k">local</i> newBalance = state.balance + entry.amount</span><span class="ln" data-n="107">  <i class="k">if</i> entry.amount &lt; <i class="n">0</i> <i class="k">and</i> newBalance &lt; <i class="n">0</i> <i class="k">and</i> <i class="k">not</i> Ledger.REASONS[entry.reason].overdraft <i class="k">then</i></span><span class="ln" data-n="108">    <i class="k">return</i> <i class="k">false</i>, <i class="s">"insufficient_funds"</i></span><span class="ln" data-n="109">  <i class="k">end</i></span><span class="ln" data-n="110"> </span><span class="ln" data-n="111">  state.balance = newBalance</span><span class="ln" data-n="112">  state.recent[#state.recent + <i class="n">1</i>] = {</span><span class="ln" data-n="113">    id = entry.id,</span><span class="ln" data-n="114">    time = entry.time,</span><span class="ln" data-n="115">    actor = entry.actor,</span><span class="ln" data-n="116">    reason = entry.reason,</span><span class="ln" data-n="117">    amount = entry.amount,</span><span class="ln" data-n="118">    memo = entry.memo,</span><span class="ln" data-n="119">  }</span><span class="ln" data-n="120">  state.ids[entry.id] = <i class="k">true</i></span><span class="ln" data-n="121">  state.idOrder[#state.idOrder + <i class="n">1</i>] = entry.id</span></code></pre></figure>
+    </div>
+    <div class="piece">
+      <div><h3>An old save cannot undo a new one</h3><p>An autosave can wait in Roblox's queue and run after the final save. This one looks again at the last moment and steps back, and it stops at once if another server holds the company.</p></div>
+      <figure class="code"><figcaption>server/Data/SessionStore.luau</figcaption><pre tabindex="0" aria-label="Code from SessionStore.luau"><code><span class="ln" data-n="159"><i class="k">local</i> ok = self:<i class="f">_update</i>(session.key, <i class="k">function</i>(old)</span><span class="ln" data-n="160">  outcome = <i class="k">nil</i></span><span class="ln" data-n="161">  <i class="c">-- An autosave that waited in the queue runs here late. If the final</i></span><span class="ln" data-n="162">  <i class="c">-- save has started or finished meanwhile, it must not write.</i></span><span class="ln" data-n="163">  <i class="k">if</i> <i class="k">not</i> final <i class="k">and</i> session.state ~= <i class="s">"open"</i> <i class="k">then</i></span><span class="ln" data-n="164">    outcome = <i class="s">"closing"</i></span><span class="ln" data-n="165">    <i class="k">return</i> <i class="k">nil</i></span><span class="ln" data-n="166">  <i class="k">end</i></span><span class="ln" data-n="167">  <i class="k">if</i> <i class="f">type</i>(old) ~= <i class="s">"table"</i> <i class="k">or</i> <i class="f">type</i>(old.lock) ~= <i class="s">"table"</i> <i class="k">or</i> old.lock.id ~= self.serverId <i class="k">then</i></span><span class="ln" data-n="168">    outcome = <i class="s">"lock_lost"</i></span><span class="ln" data-n="169">    <i class="k">return</i> <i class="k">nil</i></span><span class="ln" data-n="170">  <i class="k">end</i></span><span class="ln" data-n="171">  <i class="k">local</i> data = Util.<i class="f">deepCopy</i>(session.data)</span><span class="ln gap" data-n="">…</span><span class="ln" data-n="179">  old.data = data</span><span class="ln" data-n="180">  old.v = self.version</span><span class="ln" data-n="181">  <i class="k">if</i> final <i class="k">then</i></span><span class="ln" data-n="182">    old.lock = <i class="k">nil</i></span><span class="ln" data-n="183">  <i class="k">else</i></span><span class="ln" data-n="184">    old.lock = { id = self.serverId, t = self.<i class="f">now</i>() }</span><span class="ln" data-n="185">  <i class="k">end</i></span><span class="ln" data-n="186">  outcome = <i class="s">"ok"</i></span><span class="ln" data-n="187">  <i class="k">return</i> old</span><span class="ln" data-n="188"><i class="k">end</i>)</span></code></pre></figure>
+    </div>
+    <div class="piece">
+      <div><h3>The tests try to break it</h3><p>Not a number, infinity, half a cent, a made-up reason, an amount sent as text: the ledger has to refuse each one and change nothing.</p></div>
+      <figure class="code"><figcaption>server/Tests/LedgerSpec.luau</figcaption><pre tabindex="0" aria-label="Code from LedgerSpec.luau"><code><span class="ln" data-n="31">s.<i class="f">test</i>(<i class="s">"bad amounts, ids, reasons and actors are refused and change nothing"</i>, <i class="k">function</i>()</span><span class="ln" data-n="32">  <i class="k">local</i> L = Ledger.<i class="f">new</i>(<i class="n">1000</i>)</span><span class="ln" data-n="33">  <i class="k">local</i> before = Util.<i class="f">deepCopy</i>(L)</span><span class="ln" data-n="34">  <i class="k">local</i> bad = {</span><span class="ln" data-n="35">    <i class="f">entry</i>(<i class="s">"sale-0002"</i>, <i class="n">0</i> / <i class="n">0</i>),</span><span class="ln" data-n="36">    <i class="f">entry</i>(<i class="s">"sale-0002"</i>, math.huge),</span><span class="ln" data-n="37">    <i class="f">entry</i>(<i class="s">"sale-0002"</i>, -math.huge),</span><span class="ln" data-n="38">    <i class="f">entry</i>(<i class="s">"sale-0002"</i>, <i class="n">1.5</i>),</span><span class="ln" data-n="39">    <i class="f">entry</i>(<i class="s">"sale-0002"</i>, <i class="n">0</i>),</span><span class="ln" data-n="40">    <i class="f">entry</i>(<i class="s">"sale-0002"</i>, <i class="n">1e13</i>),</span><span class="ln" data-n="41">    <i class="f">entry</i>(<i class="s">"sale-0002"</i>, <i class="s">"100"</i>),</span><span class="ln" data-n="42">    <i class="f">entry</i>(<i class="s">"short"</i>, <i class="n">100</i>),</span><span class="ln" data-n="43">    <i class="f">entry</i>(<i class="n">12345678</i>, <i class="n">100</i>),</span><span class="ln" data-n="44">    <i class="f">entry</i>(<i class="s">"sale-0002"</i>, <i class="n">100</i>, <i class="s">"free_money"</i>),</span><span class="ln" data-n="45">    { id = <i class="s">"sale-0002"</i>, time = <i class="n">1</i>, actor = -<i class="n">4</i>, reason = <i class="s">"sale"</i>, amount = <i class="n">100</i> },</span><span class="ln" data-n="46">    { id = <i class="s">"sale-0002"</i>, time = <i class="n">1</i>, actor = <i class="s">"someone"</i>, reason = <i class="s">"sale"</i>, amount = <i class="n">100</i> },</span><span class="ln" data-n="47">    { id = <i class="s">"sale-0002"</i>, time = <i class="n">0</i> / <i class="n">0</i>, actor = <i class="n">1</i>, reason = <i class="s">"sale"</i>, amount = <i class="n">100</i> },</span><span class="ln" data-n="48">    <i class="s">"not a table"</i>,</span><span class="ln" data-n="49">  }</span><span class="ln" data-n="50">  <i class="k">for</i> i, e <i class="k">in</i> <i class="f">ipairs</i>(bad) <i class="k">do</i></span><span class="ln" data-n="51">    <i class="k">local</i> ok = Ledger.<i class="f">apply</i>(L, e)</span><span class="ln" data-n="52">    T.<i class="f">eq</i>(ok, <i class="k">false</i>, <i class="s">"bad entry "</i> .. i)</span><span class="ln" data-n="53">  <i class="k">end</i></span><span class="ln" data-n="54">  T.<i class="f">eq</i>(L, before)</span><span class="ln" data-n="55"><i class="k">end</i>)</span></code></pre></figure>
+    </div>
+
+    <div class="run">
+      <h2>367 tests, none failing</h2>
+      <p>The whole run takes about a second in Studio, so it can run after every change. These are the 46 suites of the last run, 14 December 2026.</p>
+      <ul><li><span>Data</span><b>19</b></li><li><span>Ledger</span><b>6</b></li><li><span>Permissions</span><b>8</b></li><li><span>Config</span><b>5</b></li><li><span>Attack</span><b>18</b></li><li><span>Economics</span><b>7</b></li><li><span>Plant</span><b>9</b></li><li><span>Company</span><b>5</b></li><li><span>Service</span><b>5</b></li><li><span>Save</span><b>6</b></li><li><span>Blend</span><b>5</b></li><li><span>Market</span><b>9</b></li><li><span>Lobby</span><b>16</b></li><li><span>Units</span><b>15</b></li><li><span>Store</span><b>6</b></li><li><span>Lab</span><b>8</b></li><li><span>Safety</span><b>9</b></li><li><span>Cargo</span><b>8</b></li><li><span>Rewards</span><b>8</b></li><li><span>Crew</span><b>10</b></li><li><span>Lease</span><b>10</b></li><li><span>Names</span><b>7</b></li><li><span>Experience</span><b>6</b></li><li><span>Tug</span><b>3</b></li><li><span>Doors</span><b>6</b></li><li><span>Quality</span><b>12</b></li><li><span>Invites</span><b>11</b></li><li><span>Rejoin</span><b>10</b></li><li><span>Motion</span><b>7</b></li><li><span>Rescue</span><b>4</b></li><li><span>Far</span><b>3</b></li><li><span>Menu</span><b>7</b></li><li><span>Language</span><b>12</b></li><li><span>Network</span><b>13</b></li><li><span>Sounds</span><b>13</b></li><li><span>Workers</span><b>9</b></li><li><span>Screens</span><b>5</b></li><li><span>LNG</span><b>8</b></li><li><span>Hall</span><b>5</b></li><li><span>TankView</span><b>6</b></li><li><span>Cancel</span><b>5</b></li><li><span>CrudeGuide</span><b>5</b></li><li><span>CrudeFeed</span><b>5</b></li><li><span>Plan</span><b>6</b></li><li><span>LaptopArt</span><b>4</b></li><li><span>OwnerGrant</span><b>3</b></li></ul>
+      <p>Travel between servers is tested with stand-ins. Roblox allows the real thing only in a published game, so that test is still to come.</p>
+    </div>
+  </div>
+</section>
+
+<section id="scripts" class="green step">
+  <div class="wrap">
+    <h2>141 scripts, one job each</h2>
+    <p class="lede">24,840 lines in eleven groups. Most rules know nothing about Roblox, which is why they can be tested in a second. A few files connect them to the world.</p>
+    <div class="shots" tabindex="0" aria-label="Three pictures of the Explorer, scroll sideways">
+      <figure><img src="img/tree_server.png" width="256" height="782" loading="lazy" alt="Roblox Studio's Explorer with the server folders Core, Data and Sim open."><figcaption>The server in Studio: rules, saves and the simulation.</figcaption></figure>
+      <figure><img src="img/tree_shared.png" width="256" height="782" loading="lazy" alt="Roblox Studio's Explorer with the shared modules open."><figcaption>Modules that server and client share.</figcaption></figure>
+      <figure><img src="img/tree_client.png" width="256" height="782" loading="lazy" alt="Roblox Studio's Explorer with the test suites and the sixteen client scripts open."><figcaption>Test suites, then the sixteen client scripts.</figcaption></figure>
+    </div>
+    <h3 style="margin-bottom:18px">Every file, drawn to the size of its code</h3>
+    <div>
+<details class="folder" open><summary><b>Core</b><span class="says">Rules everything else obeys: money, roles and the gate for requests.</span><span class="count">8 files, 1,095 lines</span><span class="bar" aria-hidden="true"><span style="width:12.95%"><i style="flex:97"></i><i style="flex:80"></i><i style="flex:72"></i><i style="flex:192"></i><i style="flex:160"></i><i style="flex:160"></i><i style="flex:280"></i><i style="flex:54"></i></span></span></summary><ul><li><b>CompanyName</b><span>Rules for a company name typed by a player, in English or in Arabic.</span><em>97</em></li><li><b>ConfigLoader</b><span>Every service gets its settings here, or nothing at all when the checks fail.</span><em>80</em></li><li><b>Experience</b><span>Experience of each player in one company. It gives no money and no rights.</span><em>72</em></li><li><b>Ledger</b><span>Company money moves only through this ledger.</span><em>192</em></li><li><b>Members</b><span>Who may give which role to whom.</span><em>160</em></li><li><b>Permissions</b><span>One table and one function decide every permission in the game.</span><em>160</em></li><li><b>Router</b><span>Every request from a player goes through here first.</span><em>280</em></li><li><b>Util</b><span>Small helpers: deep copy and the like.</span><em>54</em></li></ul></details>
+<details class="folder"><summary><b>Data</b><span class="says">Saving, locks between servers, and records all servers share.</span><span class="count">8 files, 687 lines</span><span class="bar" aria-hidden="true"><span style="width:8.12%"><i style="flex:59"></i><i style="flex:54"></i><i style="flex:60"></i><i style="flex:97"></i><i style="flex:44"></i><i style="flex:89"></i><i style="flex:41"></i><i style="flex:243"></i></span></span></summary><ul><li><b>Board</b><span>The list of companies by value, shared by all servers.</span><em>59</em></li><li><b>FakeDataStore</b><span>A DataStore stand-in for tests.</span><em>54</em></li><li><b>LanguageStore</b><span>The language a player chose, for both places.</span><em>60</em></li><li><b>Lease</b><span>The second guard against two live copies of one company.</span><em>97</em></li><li><b>MarketLink</b><span>The link between servers for the market: one shared record of trade.</span><em>44</em></li><li><b>NameRegistry</b><span>Company names are unique across all servers.</span><em>89</em></li><li><b>Opening</b><span>Opens a company, and waits patiently while its last server is still closing.</span><em>41</em></li><li><b>SessionStore</b><span>Saves with a lock per company, so two servers can never write the same one.</span><em>243</em></li></ul></details>
+<details class="folder"><summary><b>Sim</b><span class="says">The company as plain numbers: units, tanks, prices, contracts, safety.</span><span class="count">12 files, 2,489 lines</span><span class="bar" aria-hidden="true"><span style="width:29.43%"><i style="flex:1103"></i><i style="flex:76"></i><i style="flex:63"></i><i style="flex:142"></i><i style="flex:84"></i><i style="flex:134"></i><i style="flex:114"></i><i style="flex:90"></i><i style="flex:444"></i><i style="flex:139"></i><i style="flex:57"></i><i style="flex:43"></i></span></span></summary><ul><li><b>Company</b><span>One company: its plant and its money.</span><em>1,103</em></li><li><b>Contracts</b><span>Delivery contracts: three offers every ten minutes of company time.</span><em>76</em></li><li><b>Daily</b><span>The daily reward: a little more each day for seven days, then from the start.</span><em>63</em></li><li><b>Economics</b><span>Steady-state economics of one barrel of crude for a given set of units.</span><em>142</em></li><li><b>Goals</b><span>A list of goals that walks a new company from its first barrel to a full refinery.</span><em>84</em></li><li><b>Lab</b><span>The quality laboratory: samples, certificates and product grades.</span><em>134</em></li><li><b>Market</b><span>One market for every server.</span><em>114</em></li><li><b>Medals</b><span>Achievements with bronze, silver and gold levels, each paid once.</span><em>90</em></li><li><b>Plant</b><span>Live process simulation of one company.</span><em>444</em></li><li><b>Safety</b><span>Leaks and fires, and what happens when nobody fixes them.</span><em>139</em></li><li><b>Staff</b><span>Hired staff: each costs a wage and changes one thing by a small amount.</span><em>57</em></li><li><b>Traffic</b><span>How many tanker trucks drive around the site: more when the company has sold more lately.</span><em>43</em></li></ul></details>
+<details class="folder"><summary><b>Service</b><span class="says">Connects those numbers to the site the players walk on.</span><span class="count">6 files, 1,227 lines</span><span class="bar" aria-hidden="true"><span style="width:14.51%"><i style="flex:112"></i><i style="flex:132"></i><i style="flex:43"></i><i style="flex:412"></i><i style="flex:37"></i><i style="flex:491"></i></span></span></summary><ul><li><b>CrewService</b><span>What a manager uses for the crew: roles, units, departments and quality duty.</span><em>112</em></li><li><b>DayNight</b><span>Day and night from the real clock, so every server shows the same sky.</span><em>132</em></li><li><b>LanguageService</b><span>Reads each player's language when they join and saves a new choice.</span><em>43</em></li><li><b>PlantService</b><span>The remotes a player uses to run the plant.</span><em>412</em></li><li><b>Rescue</b><span>Brings a player who fell into the water back to the last place where they stood.</span><em>37</em></li><li><b>SiteView</b><span>Ties the simulated units to the site the players walk on.</span><em>491</em></li></ul></details>
+<details class="folder"><summary><b>Lobby</b><span class="says">Parties, invites and the trip to a company's own server.</span><span class="count">8 files, 1,661 lines</span><span class="bar" aria-hidden="true"><span style="width:19.64%"><i style="flex:181"></i><i style="flex:54"></i><i style="flex:213"></i><i style="flex:243"></i><i style="flex:99"></i><i style="flex:483"></i><i style="flex:270"></i><i style="flex:118"></i></span></span></summary><ul><li><b>Access</b><span>Which reserved server belongs to which company, and the tickets that let a party in.</span><em>181</em></li><li><b>Admission</b><span>Who may enter a company's refinery server.</span><em>54</em></li><li><b>Boards</b><span>The three wall screens and the area signs of the lobby hall.</span><em>213</em></li><li><b>Invites</b><span>Party invites to a friend who is in another lobby server.</span><em>243</em></li><li><b>Launch</b><span>Sends a party to the reserved server of the leader's company.</span><em>99</em></li><li><b>LobbyServer</b><span>The lobby side of the server: parties, the company list, and sending a party to its refinery.</span><em>483</em></li><li><b>Party</b><span>Parties in one lobby server: leader, members, ready, start.</span><em>270</em></li><li><b>Rejoin</b><span>A guest who lost the connection comes back to the refinery they were in.</span><em>118</em></li></ul></details>
+<details class="folder"><summary><b>Net</b><span class="says">The only files that touch the network.</span><span class="count">5 files, 349 lines</span><span class="bar" aria-hidden="true"><span style="width:4.13%"><i style="flex:28"></i><i style="flex:99"></i><i style="flex:73"></i><i style="flex:78"></i><i style="flex:71"></i></span></span></summary><ul><li><b>Ask</b><span>Waits for an answer, but never longer than a set time.</span><em>28</em></li><li><b>Bridge</b><span>Between the network and the router: every honest request gets an answer.</span><em>99</em></li><li><b>Feed</b><span>Sends a screen everything once, and after that only what changed.</span><em>73</em></li><li><b>NetClient</b><span>The only client module that touches Zap.</span><em>78</em></li><li><b>NetServer</b><span>The only server module that touches Zap.</span><em>71</em></li></ul></details>
+<details class="folder"><summary><b>Config</b><span class="says">Settings: prices, yields, the site plan.</span><span class="count">4 files, 245 lines</span><span class="bar" aria-hidden="true"><span style="width:2.90%"><i style="flex:30"></i><i style="flex:82"></i><i style="flex:98"></i><i style="flex:35"></i></span></span></summary><ul><li><b>Places</b><span>The places of the experience and what each one runs.</span><em>30</em></li><li><b>Process</b><span>Crude grades, unit yields, hydrogen, blending and base prices.</span><em>82</em></li><li><b>SitePlan</b><span>Where each of the 37 areas of the site stands, in studs.</span><em>98</em></li><li><b>Store</b><span>What can be bought with Robux. An item without an id shows as unavailable.</span><em>35</em></li></ul></details>
+<details class="folder"><summary><b>Main</b><span class="says">The one script that starts a refinery server.</span><span class="count">1 file, 867 lines</span><span class="bar" aria-hidden="true"><span style="width:10.25%"><i style="flex:867"></i></span></span></summary><ul><li><b>Main</b><span>Starts a refinery server and runs one company's plant once a second.</span><em>867</em></li></ul></details>
+<details class="folder"><summary><b>Shared</b><span class="says">Look, language, motion and routes, used by server and client.</span><span class="count">25 files, 3,816 lines</span><span class="bar" aria-hidden="true"><span style="width:45.12%"><i style="flex:63"></i><i style="flex:44"></i><i style="flex:137"></i><i style="flex:64"></i><i style="flex:30"></i><i style="flex:238"></i><i style="flex:74"></i><i style="flex:105"></i><i style="flex:345"></i><i style="flex:67"></i><i style="flex:941"></i><i style="flex:163"></i><i style="flex:29"></i><i style="flex:75"></i><i style="flex:101"></i><i style="flex:71"></i><i style="flex:143"></i><i style="flex:70"></i><i style="flex:694"></i><i style="flex:67"></i><i style="flex:48"></i><i style="flex:29"></i><i style="flex:121"></i><i style="flex:74"></i><i style="flex:23"></i></span></span></summary><ul><li><b>BoardView</b><span>The "top companies" window: opened from a button, closed by CLOSE or a click outside.</span><em>63</em></li><li><b>Bodies</b><span>Which boxes a standing character touches, the same on the server and on clients.</span><em>44</em></li><li><b>CrudeGuide</b><span>What the menu tells about a crude before it is bought.</span><em>137</em></li><li><b>DoorPlaces</b><span>The glass double doors in the standard doorways (2.2 x 2.6 m) and how their leaves move.</span><em>64</em></li><li><b>FarView</b><span>When the light shape of a unit is shown instead of (or inside) the real unit.</span><em>30</em></li><li><b>Flair</b><span>The motion of the screens. A player who has chosen less motion sees none of it.</span><em>238</em></li><li><b>HallMotion</b><span>The moving parts of the lobby hall (two pump jacks and the gate) and the pump jacks of the refinery.</span><em>74</em></li><li><b>Lang</b><span>Turns the English text of the screens into Arabic.</span><em>105</em></li><li><b>LangWords</b><span>The Arabic words of the screens, and the patterns for texts with numbers in them.</span><em>345</em></li><li><b>LaptopArt</b><span>The pictures and apps of the office laptop.</span><em>67</em></li><li><b>LaptopShell</b><span>The plant menu as a laptop: lid, dock of apps, clock and windows.</span><em>941</em></li><li><b>MenuLogic</b><span>The rules of the plant menu that need no screen.</span><em>163</em></li><li><b>Screens</b><span>Which windows are open on this player's screen.</span><em>29</em></li><li><b>ScreenWall</b><span>What the twelve screens of the control room show, and where they are.</span><em>75</em></li><li><b>Sfx</b><span>Plays the sounds of SoundList on this player's device.</span><em>101</em></li><li><b>ShipRoute</b><span>The trip of the tanker after its last contract.</span><em>71</em></li><li><b>SoundList</b><span>Every sound of the game and when it plays.</span><em>143</em></li><li><b>TankView</b><span>What the plant menu shows about the tanks: how much each holds, how much fits, and whether it is nearly full.</span><em>70</em></li><li><b>Theme</b><span>One look for every screen: colours, type, artwork and the shared parts.</span><em>694</em></li><li><b>TruckRoute</b><span>The closed loop the tanker trucks drive, the same on every screen.</span><em>67</em></li><li><b>TugRoute</b><span>The loop of the harbour tug: two straight lines and two half circles on the sea south of the jetty, and how the boat rocks.</span><em>48</em></li><li><b>ValveTurn</b><span>How far the hand wheel of a unit's feed valve is turned.</span><em>29</em></li><li><b>WorkerReact</b><span>How the hired staff on the site react to what goes on around them.</span><em>121</em></li><li><b>WorkerRoute</b><span>Where the hired staff walk and how their arms and legs move.</span><em>74</em></li><li><b>WorldText</b><span>Texts in the world (signs beside machines, wall screens, E prompts).</span><em>23</em></li></ul></details>
+<details class="folder"><summary><b>Client</b><span class="says">What one player sees, hears and presses. It decides nothing.</span><span class="count">16 files, 3,947 lines</span><span class="bar" aria-hidden="true"><span style="width:46.67%"><i style="flex:167"></i><i style="flex:1445"></i><i style="flex:104"></i><i style="flex:55"></i><i style="flex:341"></i><i style="flex:107"></i><i style="flex:581"></i><i style="flex:113"></i><i style="flex:73"></i><i style="flex:196"></i><i style="flex:154"></i><i style="flex:91"></i><i style="flex:104"></i><i style="flex:71"></i><i style="flex:259"></i><i style="flex:86"></i></span></span></summary><ul><li><b>OR_Alarm</b><span>The alarm card during a leak or a fire, and the marker that shows the way to it.</span><em>167</em></li><li><b>OR_ControlPanel</b><span>The refinery screen. The client decides nothing: every button is only a request.</span><em>1,445</em></li><li><b>OR_Doors</b><span>The glass doors of the buildings.</span><em>104</em></li><li><b>OR_Far</b><span>Shows a light mesh in place of a unit that Roblox has not loaded yet.</span><em>55</em></li><li><b>OR_FirstPerson</b><span>First-person arms that reach for what you touch, a wide view, and Ctrl to free the mouse.</span><em>341</em></li><li><b>OR_HallMotion</b><span>Moves the pump jacks of both places and the gate of the lobby hall.</span><em>107</em></li><li><b>OR_Lobby</b><span>The lobby screen: play, party, invites and the list of top companies.</span><em>581</em></li><li><b>OR_ScreenWall</b><span>The wall of the control room: live values of the company's own plant.</span><em>113</em></li><li><b>OR_Ship</b><span>The tanker at the jetty.</span><em>73</em></li><li><b>OR_Sounds</b><span>The sounds of the world and of the server's answers.</span><em>196</em></li><li><b>OR_Topbar</b><span>The buttons in the top bar, for both places, made with TopbarPlus (OR_Packages.Icon 3.5.0 by ForeverHD).</span><em>154</em></li><li><b>OR_Trucks</b><span>The tanker trucks that drive around the refinery.</span><em>91</em></li><li><b>OR_Tug</b><span>The tug that sails in front of the harbour.</span><em>104</em></li><li><b>OR_Valves</b><span>A feed valve beside the panel of every unit.</span><em>71</em></li><li><b>OR_Workers</b><span>The hired staff as people on the site.</span><em>259</em></li><li><b>OR_World</b><span>Shows the texts in the world in this player's language (see WorldText).</span><em>86</em></li></ul></details>
+<details class="folder"><summary><b>Tests</b><span class="says">46 suites, and the two files that run them.</span><span class="count">48 files, 8,457 lines</span><span class="bar" aria-hidden="true"><span style="width:100.00%"><i style="flex:359"></i><i style="flex:121"></i><i style="flex:130"></i><i style="flex:172"></i><i style="flex:104"></i><i style="flex:69"></i><i style="flex:207"></i><i style="flex:151"></i><i style="flex:113"></i><i style="flex:303"></i><i style="flex:139"></i><i style="flex:104"></i><i style="flex:141"></i><i style="flex:40"></i><i style="flex:92"></i><i style="flex:303"></i><i style="flex:213"></i><i style="flex:205"></i><i style="flex:74"></i><i style="flex:241"></i><i style="flex:106"></i><i style="flex:152"></i><i style="flex:481"></i><i style="flex:272"></i><i style="flex:98"></i><i style="flex:186"></i><i style="flex:112"></i><i style="flex:283"></i><i style="flex:61"></i><i style="flex:121"></i><i style="flex:167"></i><i style="flex:167"></i><i style="flex:297"></i><i style="flex:275"></i><i style="flex:62"></i><i style="flex:217"></i><i style="flex:80"></i><i style="flex:239"></i><i style="flex:171"></i><i style="flex:107"></i><i style="flex:157"></i><i style="flex:200"></i><i style="flex:231"></i><i style="flex:107"></i><i style="flex:38"></i><i style="flex:63"></i><i style="flex:506"></i><i style="flex:220"></i></span></span></summary><ul class="names"><li><b>AttackSpec</b><span></span><em>359</em></li><li><b>BlendSpec</b><span></span><em>121</em></li><li><b>CancelSpec</b><span></span><em>130</em></li><li><b>CargoSpec</b><span></span><em>172</em></li><li><b>CompanySpec</b><span></span><em>104</em></li><li><b>ConfigSpec</b><span></span><em>69</em></li><li><b>CrewSpec</b><span></span><em>207</em></li><li><b>CrudeFeedSpec</b><span></span><em>151</em></li><li><b>CrudeGuideSpec</b><span></span><em>113</em></li><li><b>DataSpec</b><span></span><em>303</em></li><li><b>DoorSpec</b><span></span><em>139</em></li><li><b>EconomicsSpec</b><span></span><em>104</em></li><li><b>ExperienceSpec</b><span></span><em>141</em></li><li><b>FarSpec</b><span></span><em>40</em></li><li><b>HallSpec</b><span></span><em>92</em></li><li><b>InviteSpec</b><span></span><em>303</em></li><li><b>LabSpec</b><span></span><em>213</em></li><li><b>LangSpec</b><span></span><em>205</em></li><li><b>LaptopArtSpec</b><span></span><em>74</em></li><li><b>LeaseSpec</b><span></span><em>241</em></li><li><b>LedgerSpec</b><span></span><em>106</em></li><li><b>LngSpec</b><span></span><em>152</em></li><li><b>LobbySpec</b><span></span><em>481</em></li><li><b>MarketSpec</b><span></span><em>272</em></li><li><b>MenuSpec</b><span></span><em>98</em></li><li><b>MotionSpec</b><span></span><em>186</em></li><li><b>NameSpec</b><span></span><em>112</em></li><li><b>NetSpec</b><span></span><em>283</em></li><li><b>OwnerGrantSpec</b><span></span><em>61</em></li><li><b>PermissionsSpec</b><span></span><em>121</em></li><li><b>PlanSpec</b><span></span><em>167</em></li><li><b>PlantSpec</b><span></span><em>167</em></li><li><b>QualitySpec</b><span></span><em>297</em></li><li><b>RejoinSpec</b><span></span><em>275</em></li><li><b>RescueSpec</b><span></span><em>62</em></li><li><b>RewardSpec</b><span></span><em>217</em></li><li><b>RunAll</b><span></span><em>80</em></li><li><b>SafetySpec</b><span></span><em>239</em></li><li><b>SaveSpec</b><span></span><em>171</em></li><li><b>ScreenSpec</b><span></span><em>107</em></li><li><b>ServiceSpec</b><span></span><em>157</em></li><li><b>SoundSpec</b><span></span><em>200</em></li><li><b>StoreSpec</b><span></span><em>231</em></li><li><b>TankViewSpec</b><span></span><em>107</em></li><li><b>TestKit</b><span></span><em>38</em></li><li><b>TugSpec</b><span></span><em>63</em></li><li><b>UnitSpec</b><span></span><em>506</em></li><li><b>WorkerSpec</b><span></span><em>220</em></li></ul></details>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>A menu that is a real laptop</h2>
+    <p class="lede">The whole plant is run from the laptop on the office desk. Its screen is part of the 3D model, and it changes language while the game runs.</p>
+    <div class="tabs" id="tabs">
+      <button aria-pressed="true" data-pic="overview" data-alt="The laptop's overview page: cash, company value, three of three units running, and a chart." data-say="Overview: cash, value, units and alerts, with a chart of the company's value.">Overview</button>
+      <button aria-pressed="false" data-pic="arabic" data-alt="The same overview page in Arabic, read from right to left." data-say="The same page in Arabic. Text runs from right to left, and numbers keep their own direction.">Overview in Arabic</button>
+      <button aria-pressed="false" data-pic="units" data-alt="The units page: crude unit, vacuum unit and hydrotreater, all running." data-say="Units: start, stop and repair, and choose what the plant should make more of.">Units</button>
+      <button aria-pressed="false" data-pic="deals" data-alt="The deals page with three contracts and a laboratory section." data-say="Deals: contracts with a deadline, and lab tests that let a product sell for more.">Deals</button>
+      <button aria-pressed="false" data-pic="market" data-alt="The market page with prices of five crudes and the products." data-say="Market: today's prices and how they moved since the last change.">Market</button>
+    </div>
+    <figure class="screen"><img id="pic" src="img/laptop_overview.jpg" width="1500" height="893" loading="lazy" alt="The laptop's overview page: cash, company value, three of three units running, and a chart."><figcaption id="say" aria-live="polite">Overview: cash, value, units and alerts, with a chart of the company's value.</figcaption></figure>
+  </div>
+</section>
+
+<section class="paper step">
+  <div class="wrap pocket">
+    <div>
+      <h2>Pocket Zones</h2>
+      <p class="lede">A pack of 26 low-poly models for simulator maps, in four themes that share one shape.</p>
+      <p>Trees, mushrooms, portals, chests, eggs and floating ground, built in Blender by script. Each theme comes with a finished scene. The files are GLB and FBX, and every one was loaded again to check it.</p>
+    </div>
+    <div class="pics">
+      <img src="img/pocket_cover.jpg" width="1280" height="720" loading="lazy" alt="The same small map in four themes: alien, candy, frost and volcano.">
+      <img src="img/pocket_catalogue.jpg" width="1280" height="720" loading="lazy" alt="The models of the pack laid out in rows.">
+    </div>
+  </div>
+</section>
+
+<section id="hire" class="hire">
+  <div class="wrap">
+    <h2>Work I take on</h2>
+    <ul>
+      <li><b>Server code</b>Saves, shops, trading, parties and remotes that do not trust the client.</li>
+      <li><b>Repairs</b>Lost progress, duplicated items, lag, and holes that cheaters use.</li>
+      <li><b>Maps and models</b>Low-poly zones, buildings and props made in Blender and placed in Studio.</li>
+      <li><b>Interfaces</b>Menus in one clear style, in English, Arabic or both.</li>
+    </ul>
+    <p class="say">Reply where you got this link, and say what your game needs.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>I work with Claude Code, an AI coding tool, which wrote the code, the model scripts and this page.</p>
+    <p>Other people's work in the game: Zap builds the network code, Bolt does the collision maths, and TopbarPlus by ForeverHD draws the top bar. Pictures were taken in Roblox Studio with a free camera.</p>
+    <p>© 2026 jabawy</p>
+  </div>
+</footer>
+
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+  // [request, tray that answers it (13 = none), answer, what happened]
+  const cases = [
+    ["Sell infinite barrels", 4, 'false, "bad_arg_3"', "The third value is the amount. It must be a number from 1 to 20,000, so infinity and minus 500 both leave the column here."],
+    ["Sell 500 barrels of jet fuel", 13, 'true, "sold 500"', "A fair request from a general manager. It passes every tray, and only now does the selling code run."],
+    ["Send the same sale twice", 11, 'true, "sold 500"', "The server has answered this request before. It repeats the first answer and sells nothing more, so a lagging phone can safely try again."],
+    ["Call a remote named GiveMoney", 1, 'false, "unknown_remote"', "Nothing with that name is registered, so there is nothing to call."],
+    ["Send 41 requests at once", 0, 'false, "rate_limited"', "Each player may burst 40 requests, refilled at 20 a second. The forty-first goes no further than the first tray."],
+    ["Sell as a trainee", 8, 'false, "role_too_low"', "Selling is for managers. The server looks the role up itself, and the client never gets to state it."],
+    ["Sell another company's oil", 7, 'false, "wrong_company"', "This server runs one company. A request that names a different one is refused."],
+    ["Turn a valve from 40 studs away", 9, 'false, "too_far"', "The valve allows 12 studs, and the server measures the distance itself."],
+    ["Tap a valve that must be held", 10, 'false, "hold_too_short"', "The prompt asks for one second. The server timed 0.2."],
+    ["Rename the company twice in a second", 12, 'false, "too_fast"', "Two names need at least three seconds between them."],
+    ["Sell on a server that lost its claim", 6, 'false, "read_only"', "Another server may own the company by now. This one can still show it but can write nothing."],
+  ];
+  const trays = [...$("trays").children];
+  let timer = 0;
+
+  function climb(index, move) {
+    const [, stop, answer, why] = cases[index];
+    clearTimeout(timer);
+    document.querySelectorAll("#asks button").forEach((b, i) => b.setAttribute("aria-pressed", i === index));
+    $("pick").value = index;
+    trays.forEach((t) => { t.className = ""; t.lastChild.textContent = ""; });
+    $("dome").classList.remove("on");
+
+    const foot = $("drop").parentElement;
+    const base = foot.offsetTop + foot.offsetHeight / 2;
+    const move_to = (x, y) => { $("drop").style.transform = `translate(${x}px, ${y}px)`; };
+    const put = (el) => move_to(0, el ? el.offsetTop + el.offsetHeight / 2 - base : 0);
+    $("drop").style.top = foot.offsetHeight / 2 - 12 + "px";
+
+    const end = () => {
+      const good = answer.startsWith("true");
+      const tray = trays[stop];
+      if (tray) { tray.className = good ? "yes" : "no"; tray.lastChild.textContent = good ? "first answer again" : answer.split('"')[1]; }
+      else $("dome").classList.add("on");
+      if (tray) put(tray); else move_to($("vessel").clientWidth / 2 - 24, 30 - base);
+      const box = $("verdict");
+      box.className = good ? "verdict ok" : "verdict";
+      const a = document.createElement("p"), c = document.createElement("code"), w = document.createElement("p");
+      c.textContent = answer; a.append(c); w.textContent = why;
+      box.replaceChildren(a, w);
+    };
+    if (!move || calm.matches) {
+      $("drop").style.transition = "none";
+      trays.slice(0, stop).forEach((t) => (t.className = "on"));
+      return end();
+    }
+    $("verdict").replaceChildren();
+    $("drop").style.transition = "none"; put(null); void $("drop").offsetHeight;
+    $("drop").style.transition = "transform .13s linear";
+    let i = 0;
+    const step = () => {
+      if (i >= stop) return end();
+      trays[i].className = "on"; put(trays[i]); i += 1;
+      timer = setTimeout(step, 130);
+    };
+    timer = setTimeout(step, 120);
+  }
+
+  cases.forEach(([name], i) => {
+    const li = document.createElement("li"), b = document.createElement("button");
+    b.type = "button"; b.textContent = name; b.onclick = () => climb(i, true);
+    li.append(b); $("asks").append(li);
+    $("pick").add(new Option(name, i));
+  });
+  $("pick").onchange = (e) => climb(Number(e.target.value), true);
+  let chosen = () => [...document.querySelectorAll("#asks button")].findIndex((b) => b.getAttribute("aria-pressed") === "true");
+  climb(0, false);
+  document.fonts?.ready.then(() => climb(chosen(), false));
+  addEventListener("resize", () => climb(chosen(), false));
+
+  const reel = document.querySelector(".reel");
+  document.querySelectorAll("[data-go]").forEach((b) => (b.onclick = () => {
+    const one = reel.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(reel).columnGap);
+    reel.scrollBy({ left: one * Number(b.dataset.go), behavior: calm.matches ? "auto" : "smooth" });
+  }));
+
+  const tabs = [...$("tabs").children];
+  tabs.forEach((b) => (b.onclick = () => {
+    tabs.forEach((t) => t.setAttribute("aria-pressed", t === b));
+    $("pic").src = `img/laptop_${b.dataset.pic}.jpg`;
+    $("pic").alt = b.dataset.alt;
+    $("say").textContent = b.dataset.say;
+  }));
+}
+</script>
+</body>
+</html>
